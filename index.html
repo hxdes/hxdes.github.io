@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhiram Raghunathan — Data Scientist</title>
+<meta name="description" content="Data scientist portfolio: real, runnable projects in fraud detection, clinical NLP, a retrieval chatbot, and a full analytics project trail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#top" class="mark">ar<span class="cursor-mark">_</span></a>
+  <nav class="toplinks">
+    <a href="#top">live</a>
+    <a href="#projects">projects</a>
+    <a href="#about">about</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <div class="status-chip" id="status-chip">
+    <span class="dot"></span>
+    <span id="status-text">idle</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow-free"></p>
+      <h1>Abhiram<br>Raghunathan</h1>
+      <p class="positioning">Data scientist. I ship models that run, not slides that promise.</p>
+      <p class="sub">Based in Berlin. Five real projects below, each one runnable, not a claim.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/hxdes" target="_blank" rel="noopener">View GitHub →</a>
+        <a class="btn btn-ghost" href="mailto:abhiramraghunathan@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <div class="codepane" aria-hidden="true">
+      <div class="codepane-head">
+        <span class="filetab">fraud_model.py</span>
+        <span class="run-chip"><span class="dot"></span>RUNNING</span>
+      </div>
+      <pre class="code"><span class="ln">11</span><span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="ln">12</span><span class="kw">from</span> imblearn.over_sampling <span class="kw">import</span> SMOTE
+<span class="ln">13</span>
+<span class="ln">14</span><span class="cm"># Initialize models</span>
+<span class="ln">15</span>models = {
+<span class="ln">16</span>    <span class="st">'Logistic Regression'</span>: LogisticRegression(max_iter=<span class="nu">1000</span>),
+<span class="ln">17</span>    <span class="st">'Decision Tree'</span>: DecisionTreeClassifier(random_state=<span class="nu">42</span>),
+<span class="ln">18</span>    <span class="st">'Random Forest'</span>: RandomForestClassifier(n_estimators=<span class="nu">100</span>)
+<span class="ln">19</span>}
+<span class="ln">20</span>
+<span class="ln">21</span><span class="kw">for</span> name, model <span class="kw">in</span> models.items():
+<span class="ln">22</span>    model.fit(X_train_resampled, y_train_resampled)<span class="blink">▌</span></pre>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="real project statistics">
+    <div class="stat">
+      <span class="stat-num">05</span>
+      <span class="stat-label">projects shipped</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1,386</span>
+      <span class="stat-label">lines of real code, counted</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">05</span>
+      <span class="stat-label">ML / NLP domains covered</span>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">live.loop { projects }</h2>
+
+    <article class="block" data-block="01">
+      <button class="block-head" aria-expanded="false">
+        <span class="block-num">01</span>
+        <span class="block-title">Credit-card fraud detection</span>
+        <span class="block-thesis">Catching the 0.2% of transactions that are fraudulent without drowning in false alarms.</span>
+        <span class="exec">execute ▶</span>
+      </button>
+      <div class="block-body">
+        <p><strong>Method:</strong> Logistic Regression, Decision Tree, and Random Forest trained on a real transactions dataset. Class imbalance handled with SMOTE oversampling, then all three compared head-to-head on ROC/AUC.</p>
+        <p class="stack">Python · scikit-learn · imbalanced-learn · pandas</p>
+        <a class="repo-link" href="https://github.com/hxdes/MACHINE-LEARNING" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="block" data-block="02">
+      <button class="block-head" aria-expanded="false">
+        <span class="block-num">02</span>
+        <span class="block-title">Breast cancer classification</span>
+        <span class="block-thesis">Comparing three classic ML models on a real diagnostic dataset, then tuning the one that worked.</span>
+        <span class="exec">execute ▶</span>
+      </button>
+      <div class="block-body">
+        <p><strong>Method:</strong> KNN, Logistic Regression, and an SVM tuned with GridSearchCV. SMOTE for class balance, then all three compared on ROC curves.</p>
+        <p class="stack">Python · scikit-learn · imbalanced-learn</p>
+        <a class="repo-link" href="https://github.com/hxdes/Artificial-Intelligence" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="block" data-block="03">
+      <button class="block-head" aria-expanded="false">
+        <span class="block-num">03</span>
+        <span class="block-title">Review sentiment analysis</span>
+        <span class="block-thesis">Turning raw star ratings and free text into a clean three-class sentiment signal.</span>
+        <span class="exec">execute ▶</span>
+      </button>
+      <div class="block-body">
+        <p><strong>Method:</strong> Cleaned and de-duplicated review text, mapped 1–5 star scores to negative / neutral / positive labels, and analyzed the resulting class balance.</p>
+        <p class="stack">Python · pandas · matplotlib · seaborn</p>
+        <a class="repo-link" href="https://github.com/hxdes/Natural-Language-Processing" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="block" data-block="04">
+      <button class="block-head" aria-expanded="false">
+        <span class="block-num">04</span>
+        <span class="block-title">Clinical Q&amp;A chatbot</span>
+        <span class="block-thesis">A conversational front-end over a clinical dataset, answering by similarity, not scripted rules.</span>
+        <span class="exec">execute ▶</span>
+      </button>
+      <div class="block-body">
+        <p><strong>Method:</strong> TF-IDF vectorization and cosine similarity for retrieval over a clinical Q&amp;A dataset, served through a Gradio interface.</p>
+        <p class="stack">Python · scikit-learn · Gradio · pandas</p>
+        <a class="repo-link" href="https://github.com/hxdes/CHATBOT-ASSIGNMENT" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="block" data-block="05">
+      <button class="block-head" aria-expanded="false">
+        <span class="block-num">05</span>
+        <span class="block-title">Data analyst live project</span>
+        <span class="block-thesis">A full end-to-end analytics engagement, not just a notebook: the whole project trail.</span>
+        <span class="exec">execute ▶</span>
+      </button>
+      <div class="block-body">
+        <p><strong>Method:</strong> Analyzed a real student-outcomes dataset (GPA, graduation year, Python experience, income) end to end, and carried the project through full documentation: a work breakdown structure, a RAID log, a lessons-learnt log, and a final project report.</p>
+        <p class="stack">Python · pandas · Excel</p>
+        <a class="repo-link" href="https://github.com/hxdes/Cloud_councelage" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">about</h2>
+    <p>Data scientist based in Berlin, building real, working models instead of slideware: SMOTE-balanced classifiers, a retrieval chatbot, and a full analytics project trail with its own paperwork. The code above is public, and so are the results.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">contact</h2>
+    <div class="contact-grid">
+      <a class="contact-link" href="mailto:abhiramraghunathan@gmail.com">abhiramraghunathan@gmail.com</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/abhiram-r-3915281a5/" target="_blank" rel="noopener">linkedin.com/in/abhiram-r</a>
+      <a class="contact-link" href="https://github.com/hxdes" target="_blank" rel="noopener">github.com/hxdes</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Abhiram Raghunathan</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
